@@ -91,7 +91,7 @@ const mouse = {
 A: mouse.bird.size không hợp lệ \
 B: mouse[bird.size] không hợp lệ \
 C: mouse[bird["size"]] không hợp lệ \
-D: Tất cả đều hợp lệ \
+D: Tất cả đều hợp lệ
 
 **Đáp án: A**
 
@@ -148,7 +148,7 @@ console.log(b === c);
 A: true false true \
 B: false false true \
 C: true false false \
-D: false true true \
+D: false true true
 
 ## Đáp án: C
 
@@ -226,7 +226,7 @@ getAge(21);
 A: "number" \
 B: "array" \
 C: "object" \
-D: "NaN" \
+D: "NaN"
 
 **Đáp án: C**
 
@@ -241,7 +241,7 @@ sessionStorage.setItem("cool_secret", 123);
 A: Mãi Mãi, các dữ liệu không bị mất. \
 B: Khi người dùng đóng tab. \
 C: Khi người đóng lại toàn bộ trình duyệt, không chỉ là đóng tab. \
-D: Khi người dùng dùng tắt máy tính của họ. \
+D: Khi người dùng dùng tắt máy tính của họ.
 
 **Đáp án: B**
 
@@ -260,7 +260,7 @@ baz();
 A: First Second Third \
 B: First Third Second \
 C: Second First Third \
-D: Second Third First \
+D: Second Third First
 
 
 **Đáp án: B**
@@ -297,7 +297,7 @@ Lúc này bar được gọi, 'Second' được log và nó bật ra khỏi stac
 A: p div \
 B: div p \
 C: p \
-D: div \
+D: div
 
 **Đáp án: A**
 
