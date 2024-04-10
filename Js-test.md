@@ -27,7 +27,7 @@ Các biến với từ khóa let (và const) cũng được hoisting, nhưng kh�
 Đây được gọi là "Vùng chết tạm thời". Do đó, khi cố gắng truy cập các biến này trước khi được khai báo. Javascript sẽ ném ra ReferenceError.
 
 
-Câu hỏi 2: Vòng lặp sử dụng var hoặc let trong Javascript có gì khác nhau?
+## Câu hỏi 2: Vòng lặp sử dụng var hoặc let trong Javascript có gì khác nhau?
 
 ```
 for (var i = 0; i < 3; i++) {
@@ -76,7 +76,7 @@ Kiểu String có falsy value là '' \
 Kiểu null là có falsy value null \
 Kiểu undefined có falsy value là undefined \
 
-## Câu 5: Sự khác nhau khi sử dụng dấu ngoặc [ ] và toán tử dot để truy cập Object là gì?
+## Câu 4: Sự khác nhau khi sử dụng dấu ngoặc [ ] và toán tử dot để truy cập Object là gì?
 ```
 const bird = {
   size: "small"
@@ -109,7 +109,7 @@ Dẫn tới, điều này là không hợp lệ, lúc này bạn sẽ nhận đ�
 
 
 
-## Câu hỏi 6: Tương tác bằng tham chiếu trong Javascript là thế nào?
+## Câu hỏi 5: Tương tác bằng tham chiếu trong Javascript là thế nào?
 ```
 let c = { greeting: "Hey!" };
 let d;
@@ -134,7 +134,7 @@ Trong JavaScript, tất cả các object tương tác bằng tham chiếu (refer
 Khi chúng ta thay đổi object đồng nghĩa với việc thay đổi tất cả chúng.
 
 
-## Câu hỏi 7: Toán tử == và === trong Javascript khác nhau như thế nào?
+## Câu hỏi 6: Toán tử == và === trong Javascript khác nhau như thế nào?
 ```
 let a = 3;
 let b = new Number(3);
@@ -159,7 +159,7 @@ Khi chúng ta sử dụng toán tử ==, nó chỉ kiểm tra xem nó có cùng 
 Tuy nhiên, khi chúng ta sử dụng toán tử ===, thì sẽ phải so sánh cả giá trị và cả kiểu của nó. Do new Number() không phải là một số, nó là một object.
 
 
-## Câu hỏi 15: Cộng 1 số với một chuỗi thì ra kết quả gì? 
+## Câu hỏi 7: Cộng 1 số với một chuỗi thì ra kết quả gì? 
 ```
 function sum(a, b) {
   return a + b;
@@ -183,7 +183,7 @@ Trong ví dụ này, JavaScript đã chuyển đổi số 1 thành một string 
 Vì vậy khi sử dụng toán tử + để cộng hai chuỗi lại với nhau như '1' + '2' sẽ trả về kết quả là '12'.
 
 
-## Câu 16: Sự khác biệt của number++ và ++number là gì?
+## Câu 8: Sự khác biệt của number++ và ++number là gì?
 
 ```
 let number = 0;
@@ -214,7 +214,7 @@ console.log(number); // Log ra giá trị number hiện tại là 2
 ```
 
 
-## Câu hỏi 19: Hiểu thêm một chút về toán tử Spread hay còn gọi là toán tử ...
+## Câu hỏi 9: Hiểu thêm một chút về toán tử Spread hay còn gọi là toán tử ...
 ```
 function getAge(...args) {
   console.log(typeof args);
@@ -233,7 +233,7 @@ D: "NaN" \
 Toán tử spread ... (... args) trả về một mảng các đối số. Mảng là một object, vì thế typeof args sẽ trả về object
 
 
-## Câu hỏi 22: Dữ liệu được lưu trữ trong sessionStorage bị xóa khi nào?
+## Câu hỏi 10: Dữ liệu được lưu trữ trong sessionStorage bị xóa khi nào?
 ```
 sessionStorage.setItem("cool_secret", 123);
 ```
@@ -246,7 +246,7 @@ D: Khi người dùng dùng tắt máy tính của họ. \
 **Đáp án: B**
 
 
-## Câu hỏi 30: Tìm hiểu một chút về stack trong Javascript.
+## Câu hỏi 11: Tìm hiểu một chút về stack trong Javascript.
 ```
 const foo = () => console.log("First");
 const bar = () => setTimeout(() => console.log("Second"));
@@ -284,7 +284,7 @@ WebAPI không thể chờ đẩy nhiệm vụ vào vào stack bất cứ khi nà
 Lúc này bar được gọi, 'Second' được log và nó bật ra khỏi stack.
 
 
-## Câu hỏi 31: Envet.target gì xảy ra khi click vào button?
+## Câu hỏi 12: Envet.target gì xảy ra khi click vào button?
 ```
 <div onclick="console.log('div')">
   <p onclick="console.log('p')">
