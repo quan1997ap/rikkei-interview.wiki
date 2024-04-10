@@ -42,7 +42,7 @@ for (let i = 0; i < 3; i++) {
 
 A: 0 1 2 and 0 1 2 \
 B: 0 1 2 and 3 3 3 \
-C: 3 3 3 and 0 1 2 \
+C: 3 3 3 and 0 1 2
 
 **Đáp án: C**
 Bởi vì hàng đợi sự kiện trong JavaScript, hàm callback setTimeout() được gọi sau khi vòng lặp được thực thi.
@@ -55,5 +55,217 @@ Trong vòng lặp for thứ hai, biến i được khai báo bằng từ khóa l
 
 ## Câu hỏi 3: Chuyển đổi số bằng toán tử +, tính chất truthy value
 ```
++true;
+!"ICT Hà Nội";
 ```
+
+A: 1 and false \
+B: false and NaN \
+C: false and false
+
+**Đáp án: A**
+Toán tử + ở đây đã chuyển đổi một toán hạng thành một số. true là 1 và false là 0.
+
+
+Do trong Javascript thì chỉ có:
+
+
+Kiểu Boolean có falsy value là false \
+Kiểu Number có falsy value là 0 và NaN \
+Kiểu String có falsy value là '' \
+Kiểu null là có falsy value null \
+Kiểu undefined có falsy value là undefined \
+
+## Câu 5: Sự khác nhau khi sử dụng dấu ngoặc [ ] và toán tử dot để truy cập Object là gì?
+```
+const bird = {
+  size: "small"
+};
+
+const mouse = {
+  name: "Mickey",
+  small: true
+};
+```
+
+A: mouse.bird.size không hợp lệ \
+B: mouse[bird.size] không hợp lệ \
+C: mouse[bird["size"]] không hợp lệ \
+D: Tất cả đều hợp lệ \
+
+**Đáp án: A**
+
+Trong JavaScript, tất cả các object key là chuỗi (trừ khi đó là Symbol). Mặc dù chúng ta có thể không gõ chúng dưới dạng chuỗi, chúng luôn được chuyển đổi thành chuỗi.
+
+JavaScript thông dịch (hoặc unboxes) các statement. Khi chúng ta sử dụng ký hiệu ngoặc vuông, nó sẽ thấy dấu ngoặc vuông mở đầu tiên [ và tiếp tục cho đến khi tìm thấy dấu đóng ]. Sau đó, nó sẽ đánh giá statement.
+
+Đối với mouse[bird.size]: Đầu tiên nó sẽ đánh giá bird.size, có giá trị là "small". Do đó mouse["small"] sẽ trả về giá trị true.
+
+Tuy nhiên, đối với việc sử dụng dấu chấm . thì hành động này lại không xảy ra. Object mouse không có key nào gọi là bird , điều này có nghĩa là mouse.bird sẽ trả về undefined .
+
+Sau đó, chúng ta gọi đến size cũng bằng cách sử dụng toán tử dot . là: mouse.bird.size. Từ mouse.bird đã là undefined thì chúng ta đang thực sự gọi là undefined.size 
+
+Dẫn tới, điều này là không hợp lệ, lúc này bạn sẽ nhận được một lỗi như là: Cannot read property "size" of undefined
+
+
+
+## Câu hỏi 6: Tương tác bằng tham chiếu trong Javascript là thế nào?
+```
+let c = { greeting: "Hey!" };
+let d;
+
+d = c;
+c.greeting = "Hello";
+console.log(d.greeting);
+```
+
+A: Hello \
+B: Hey \
+C: undefined \
+D: ReferenceError \
+E: TypeError
+
+**Đáp án: A**
+
+Trong JavaScript, tất cả các object tương tác bằng tham chiếu (reference) khi thiết lập chúng bằng nhau.
+
+Đầu tiên, biến c giữ một object. Sau đó, chúng ta gán d với tham chiếu c (đang giữ một object)
+
+Khi chúng ta thay đổi object đồng nghĩa với việc thay đổi tất cả chúng.
+
+
+## Câu hỏi 7: Toán tử == và === trong Javascript khác nhau như thế nào?
+```
+let a = 3;
+let b = new Number(3);
+let c = 3;
+
+console.log(a == b);
+console.log(a === b);
+console.log(b === c);
+```
+
+A: true false true \
+B: false false true \
+C: true false false \
+D: false true true \
+
+## Đáp án: C
+
+new Number() là một constructor function được xây dựng sẵn. Mặc dù nó trông giống như một số, nhưng nó không thực sự là một số: Nó có một loạt các tính năng bổ sung và là một đối tượng.
+
+Khi chúng ta sử dụng toán tử ==, nó chỉ kiểm tra xem nó có cùng giá trị hay không. Cả hai đều có giá trị là 3, vì vậy nó trả về true.
+
+Tuy nhiên, khi chúng ta sử dụng toán tử ===, thì sẽ phải so sánh cả giá trị và cả kiểu của nó. Do new Number() không phải là một số, nó là một object.
+
+
+## Câu hỏi 15: Cộng 1 số với một chuỗi thì ra kết quả gì? 
+```
+function sum(a, b) {
+  return a + b;
+}
+
+sum(1, "2");
+```
+
+A: NaN \ 
+B: TypeError \
+C: "12" \
+D: 3 \
+
+**Đáp án: C**
+Javascript là một dynamic language: Chúng ta không chỉ định kiểu biến nhất định là gì.
+
+Giá trị có thể tự động được chuyển thành một loại mà bạn chưa biết, đó là tiềm ẩn được gọi là loại implicit type coercion (ép buộc). Coercion được chuyển đổi từ một kiểu này sang kiểu khác.
+
+Trong ví dụ này, JavaScript đã chuyển đổi số 1 thành một string để hàm có ý nghĩa và trả về một giá trị. Trong quá trình cộng kiểu number (1) và kiểu string ('2'), number đã được coi là một string.
+
+Vì vậy khi sử dụng toán tử + để cộng hai chuỗi lại với nhau như '1' + '2' sẽ trả về kết quả là '12'.
+
+
+## Câu 16: Sự khác biệt của number++ và ++number là gì?
+
+```
+let number = 0;
+console.log(number++);
+console.log(++number);
+console.log(number);
+```
+
+Đáp án: C
+
+
+Toán tử ++ được thêm làm hậu tố hoạt động như sau:
+
+Đầu tiên nó trả về giá trị
+Sau đó mới tăng lên một đơn vị
+
+Toán tử ++ được thêm làm tiền tố hoạt động như sau:
+
+Đầu tiên nó tăng lên một đơn vị
+Sau đó trả về giá trị
+
+Kết quả như sau:
+```
+let number = 0;
+console.log(number++); //Log ra number sau đó mới tăng number lên 1 đơn vị
+console.log(++number); //Tăng number lên 1 đơn vị, number = 2 và log ra console
+console.log(number); // Log ra giá trị number hiện tại là 2
+```
+
+
+## Câu hỏi 19: Hiểu thêm một chút về toán tử Spread hay còn gọi là toán tử ...
+```
+function getAge(...args) {
+  console.log(typeof args);
+}
+
+getAge(21);
+```
+
+A: "number" \
+B: "array" \
+C: "object" \
+D: "NaN" \
+
+**Đáp án: C**
+
+Toán tử spread ... (... args) trả về một mảng các đối số. Mảng là một object, vì thế typeof args sẽ trả về object
+
+
+## Câu hỏi 22: Dữ liệu được lưu trữ trong sessionStorage bị xóa khi nào?
+```
+sessionStorage.setItem("cool_secret", 123);
+```
+
+A: Mãi Mãi, các dữ liệu không bị mất. \
+B: Khi người dùng đóng tab. \
+C: Khi người đóng lại toàn bộ trình duyệt, không chỉ là đóng tab. \
+D: Khi người dùng dùng tắt máy tính của họ. \
+
+**Đáp án: B**
+
+
+## Câu hỏi 30: Tìm hiểu một chút về stack trong Javascript.
+```
+const foo = () => console.log("First");
+const bar = () => setTimeout(() => console.log("Second"));
+const baz = () => console.log("Third");
+
+bar();
+foo();
+baz();
+```
+
+A: First Second Third \
+B: First Third Second \
+C: Second First Third \
+D: Second Third First \
+
+
+
+
+
+
+
 
