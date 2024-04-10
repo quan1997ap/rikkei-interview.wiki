@@ -310,6 +310,30 @@ Theo mặc định, các trình xử lý sự kiện (event handlers) được t
 
 Phương thức stopPropagation() của đối tượng event được sử dụng để ngăn không cho sự kiện lan toả lên các phần tử mẹ của phần tử mà ở đó diễn ra sự kiện.
 
+## Câu hỏi 13: Slice  vs Splice?
 
+```
+let a = [1,2,3,4,5,6,7,8]; 
+console.log(a.slice(1,3));
+
+
+let b = [1,2,3,4,5,6,7,8]; 
+console.log(b.splice(1,3), b);
+
+```
+```
+ [2, 3]
+ [2, 3, 4] [1, 5, 6, 7, 8]
+```
+
+
+**Slice: **
+  + Không sửa đổi mảng ban đầu
+  + Khi không có arg: Slice, nó sẽ trả về một shallow copy
+  + Với slice, đối số thứ 2 là 1 index
+
+**Splice **
+   + Trả về một mảng chứa các phần tử đã xóa. Nếu bạn không lưu giá trị này, bạn sẽ mất các phần tử đã xóa và không thể sử dụng chúng sau này.
+   + Với splice đối số thứ 2 là 1 số đếm, số phần tử bạn muốn cắt.
 
 
