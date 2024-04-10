@@ -263,8 +263,52 @@ C: Second First Third \
 D: Second Third First \
 
 
+**Đáp án: B**
 
 
+
+Chúng ta có một hàm setTimeout và gọi nó trước. Tuy nhiên, nó đã được log cuối cùng.
+
+Điều này là do trong các trình duyệt, chúng ta không chỉ có runtime engine, chúng ta cũng có một thứ gọi là WebAPI. WebAPI cung cấp cho chúng ta hàm setTimeout để bắt đầu, và ví dụ như DOM.
+
+Sau khi callback được đẩy lên WebAPI, chính hàm setTimeout (nhưng không phải là callback!) Được bật ra khỏi stack.
+
+Bây giờ, foo được gọi và 'First' đang được log.
+
+foo được bật ra khỏi stack, và baz được gọi. 'Third' được log
+
+WebAPI không thể chờ đẩy nhiệm vụ vào vào stack bất cứ khi nào nó sẵn sàng. Thay vào đó, nó đẩy hàm callback đến một thứ gọi là hàng đợi (queue).
+
+Đây là nơi một vòng lặp sự kiện bắt đầu hoạt động. Một vòng lặp sự kiện nhìn vào stack và nhiệm vụ trong hàng đợi. Nếu stack trống, nó sẽ lấy nhiệm vụ đầu tiên trên hàng đợi và đẩy nó lên stack.
+
+Lúc này bar được gọi, 'Second' được log và nó bật ra khỏi stack.
+
+
+## Câu hỏi 31: Envet.target gì xảy ra khi click vào button?
+```
+<div onclick="console.log('div')">
+  <p onclick="console.log('p')">
+    Click here!
+  </p>
+</div>
+```
+
+
+A: p div \
+B: div p \
+C: p \
+D: div \
+
+**Đáp án: A**
+
+
+Nếu chúng ta click vào p, chúng ta sẽ thấy hai bản ghi: p và div.
+
+Trong quá trình truyền bá sự kiện, có 3 giai đoạn: bắt giữ (capturing), nhắm mục tiêu (target) và sủi bọt (bubbling).
+
+Theo mặc định, các trình xử lý sự kiện (event handlers) được thực thi trong giai đoạn sủi bọt (trừ khi bạn đặt useCapture thành true). Nó đi từ phần tử lồng sâu nhất ra bên ngoài.
+
+Phương thức stopPropagation() của đối tượng event được sử dụng để ngăn không cho sự kiện lan toả lên các phần tử mẹ của phần tử mà ở đó diễn ra sự kiện.
 
 
 
