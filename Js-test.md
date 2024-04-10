@@ -327,12 +327,12 @@ console.log(b.splice(1,3), b);
 ```
 
 
-**Slice: **
+**Slice:**
   + Không sửa đổi mảng ban đầu
   + Khi không có arg: Slice, nó sẽ trả về một shallow copy
   + Với slice, đối số thứ 2 là 1 index
 
-**Splice **
+**Splice**
    + Trả về một mảng chứa các phần tử đã xóa. Nếu bạn không lưu giá trị này, bạn sẽ mất các phần tử đã xóa và không thể sử dụng chúng sau này.
    + Với splice đối số thứ 2 là 1 số đếm, số phần tử bạn muốn cắt.
 
