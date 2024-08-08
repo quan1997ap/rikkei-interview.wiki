@@ -1,5 +1,3 @@
-
-
 ## Câu hỏi 1: Hoisting trong Javascript xảy ra như thế nào?
 ```
 function sayHi() {
@@ -115,7 +113,7 @@ C: "12" \
 D: 3 \
 
 
-## Câu hỏi 9: Hiểu thêm một chút về toán tử Spread hay còn gọi là toán tử ...
+## Câu hỏi 8: Hiểu thêm một chút về toán tử Spread hay còn gọi là toán tử ...
 ```
 function getAge(...args) {
   console.log(typeof args);
@@ -133,7 +131,7 @@ D: "NaN"
 
 
 
-## Câu hỏi 11: Tìm hiểu một chút về stack trong Javascript.
+## Câu hỏi 9: Tìm hiểu một chút về stack trong Javascript.
 ```
 const foo = () => console.log("First");
 const bar = () => setTimeout(() => console.log("Second"));
@@ -152,7 +150,7 @@ D: Second Third First
 **Đáp án: B**
 
 
-## Câu hỏi 12: Envet.target gì xảy ra khi click vào button?
+## Câu hỏi 10: Envet.target gì xảy ra khi click vào button?
 ```
 <div onclick="console.log('div')">
   <p onclick="console.log('p')">
@@ -170,7 +168,7 @@ D: div
 **Đáp án: A**
 
 
-## Câu hỏi 13: Slice  vs Splice?
+## Câu hỏi 11: Slice  vs Splice?
 
 ```
 let a = [1,2,3,4,5,6,7,8]; 
