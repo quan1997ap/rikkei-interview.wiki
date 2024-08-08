@@ -1,4 +1,4 @@
-https://niithanoi.edu.vn/43-cau-hoi-javascript-nang-cao.html
+
 
 ## Câu hỏi 1: Hoisting trong Javascript xảy ra như thế nào?
 ```
